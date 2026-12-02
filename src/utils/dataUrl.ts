@@ -16,7 +16,11 @@ export interface DataUrlInfo {
 }
 
 /**
- * Parse a potential data URL and return normalized metadata.
+ * Read the metadata before the first comma in a candidate data URL, ignoring its fragment.
+ *
+ * @param value - Candidate URL before normalization.
+ * @returns Whether the URL has a data scheme and comma separator, whether its header
+ * ends with a base64 flag, and the lowercase MIME type or an empty string.
  */
 export function parseDataUrl(value: string): DataUrlInfo {
   // A fragment is not part of the data URL's metadata or payload.

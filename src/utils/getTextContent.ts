@@ -41,7 +41,12 @@ const defaultOptions: Required<GetTextContentOptions> = {
 }
 
 /**
- * Recursively collect text segments from a tree-like node.
+ * Collect nonempty text and CDATA segments from descendants in document order.
+ * XML references are decoded in text nodes. CDATA values are read literally.
+ *
+ * @param node - Node whose children are traversed.
+ * @param options - Resolved options for comment skipping and whitespace trimming.
+ * @returns The collected segments.
  */
 function collectText(
   node: TextContainerNode,
@@ -58,9 +63,11 @@ function collectText(
       const text =
         child.type === 'Text' ? decodeXmlReferences(child.value) : child.value
       const value = options.ignoreWhitespace ? text.trim() : text
+
       if (value) {
         textSegments.push(value)
       }
+
       continue
     }
 
@@ -73,7 +80,12 @@ function collectText(
 }
 
 /**
- * Get joined text content from a node tree.
+ * Join the descendant text and CDATA segments with a single space between segments.
+ * Segment edges are trimmed by default.
+ *
+ * @param node - Node whose descendant text is read.
+ * @param options - Overrides for comment skipping and whitespace trimming.
+ * @returns The joined text, or an empty string when the tree yields no segments.
  */
 export function getTextContent(
   node: TextContainerNode,

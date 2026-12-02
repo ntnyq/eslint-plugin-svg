@@ -9,6 +9,8 @@ dist
 coverage
 lib-cov
 
+.vitest
+
 **/.vitepress/cache
 **/.vitepress/temp
 

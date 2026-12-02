@@ -23,14 +23,20 @@
     "typescriptreact"
   ],
   "cSpell.words": [
+    "apos",
     "bumpp",
     "changelogithub",
     "codecov",
     "Csvg",
+    "describedby",
     "esbuild",
+    "FFFD",
+    "giget",
     "hkern",
     "hrefs",
     "iconify",
+    "IDREF",
+    "katex",
     "labelledby",
     "lcov",
     "mpath",
@@ -51,7 +57,9 @@
     "vitepress",
     "vitest",
     "vkern",
-    "xlink"
+    "xlink",
+    "xpointer",
+    "xywh"
   ],
   "cSpell.allowCompoundWords": true
 }

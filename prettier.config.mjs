@@ -16,5 +16,12 @@ export default defineConfig({
         singleQuote: false,
       },
     },
+    // The ESLint Markdown processor makes the Prettier rule default to Babel.
+    {
+      files: ['**/*.md'],
+      options: {
+        parser: 'markdown',
+      },
+    },
   ],
 })

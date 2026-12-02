@@ -5,19 +5,23 @@
 type ObjectLike<T = unknown> = Record<string, T>
 
 /**
- * Check if the variable contains an object strictly rejecting arrays
- * @returns `true` if obj is an object
+ * Check whether a value is a non-null object other than an array.
+ *
+ * @param obj - Value to test.
+ * @returns `true` when the value satisfies the object check.
  */
 export function isObjectNotArray(obj: unknown): obj is ObjectLike {
   return typeof obj === 'object' && obj != null && !Array.isArray(obj)
 }
 
 /**
- * Pure function - doesn't mutate either parameter!
- * Merges two objects together deeply, overwriting the properties in first with the properties in second
- * @param first - The first object
- * @param second - The second object
- * @returns a new object
+ * Merge the own enumerable string-keyed properties of two objects.
+ * When both objects contain a key, merge two non-array objects recursively
+ * or use the second value.
+ *
+ * @param first - Base object, which defaults to an empty object.
+ * @param second - Object with values to add or override. Defaults to an empty object.
+ * @returns A new object containing the merged properties.
  */
 export function deepMerge(
   first: ObjectLike = {},
@@ -42,6 +46,7 @@ export function deepMerge(
             : secondValue,
         ]
       }
+
       return [key, secondHasKey ? secondValue : firstValue]
     }),
   )

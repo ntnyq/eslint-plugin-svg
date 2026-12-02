@@ -1,6 +1,12 @@
 import { ARIA_ROLES } from '../constants'
 
-/** The first recognized role is effective; later tokens are fallbacks. */
+/**
+ * Find the first recognized role in an ASCII whitespace-separated list of role tokens.
+ *
+ * @param value - Value of the `role` attribute.
+ * @param roles - Role names to recognize. Defaults to `ARIA_ROLES`.
+ * @returns The first matching role, or `undefined` when no role matches.
+ */
 export function getEffectiveRole(
   value: string,
   roles: readonly string[] = ARIA_ROLES,

@@ -1,10 +1,10 @@
 /**
- * Resolve rule options by taking the first runtime option object,
- * then falling back to default options.
+ * Resolve a rule's single option value, using the default when the runtime value is falsy.
  *
- * @param options - context.options
- * @param defaultOptions - default options
- * @returns - resolved options
+ * @template T - Type of the rule's option value.
+ * @param options - Runtime options supplied by ESLint.
+ * @param defaultOptions - Fallback value for a missing or falsy runtime option.
+ * @returns The first truthy runtime option or the default, which may be `undefined` if omitted.
  */
 export function resolveOptions<T>(options?: [T], defaultOptions?: T) {
   /* v8 ignore next guard by eslint */
