@@ -8,11 +8,13 @@ describe('presets', () => {
       expect(config[0]?.rules?.['svg/require-xmlns']).toBeUndefined()
     }
   })
+
   it('keeps href migration opt-in', () => {
     for (const config of Object.values(plugin.configs)) {
       expect(config[0]?.rules?.['svg/prefer-href']).toBeUndefined()
     }
   })
+
   it('checks path syntax in recommended and strict', () => {
     for (const config of [plugin.configs.recommended, plugin.configs.strict]) {
       const messages = new Linter().verify(
@@ -26,6 +28,7 @@ describe('presets', () => {
       ])
     }
   })
+
   it('checks unknown attributes only in strict', () => {
     expect(plugin.configs.strict[0]?.rules?.['svg/no-unknown-attributes']).toBe(
       'error',
@@ -34,6 +37,7 @@ describe('presets', () => {
       plugin.configs.recommended[0]?.rules?.['svg/no-unknown-attributes'],
     ).toBeUndefined()
   })
+
   it('checks reference target types without duplicate missing-ID reports', () => {
     for (const config of [plugin.configs.recommended, plugin.configs.strict]) {
       const messages = new Linter().verify(
@@ -48,6 +52,7 @@ describe('presets', () => {
       ])
     }
   })
+
   it('checks local references in recommended and strict', () => {
     for (const config of [plugin.configs.recommended, plugin.configs.strict]) {
       const messages = new Linter().verify(
@@ -61,6 +66,7 @@ describe('presets', () => {
       ])
     }
   })
+
   it('reports empty groups only once in strict', () => {
     const messages = new Linter().verify(
       '<svg viewBox="0 0 10 10"><g/></svg>',
@@ -72,6 +78,7 @@ describe('presets', () => {
       'svg/no-empty-container',
     ])
   })
+
   it('reports deprecated elements without also calling them unknown', () => {
     const messages = new Linter().verify(
       '<svg viewBox="0 0 10 10"><font/></svg>',
@@ -83,6 +90,7 @@ describe('presets', () => {
       'svg/no-deprecated',
     ])
   })
+
   it('rejects doctypes in the standalone security preset', () => {
     const messages = new Linter().verify(
       '<!DOCTYPE svg><svg/>',
@@ -92,6 +100,7 @@ describe('presets', () => {
 
     expect(messages.map(message => message.ruleId)).toEqual(['svg/no-doctype'])
   })
+
   it('accepts an explicitly named image in the a11y preset', () => {
     const messages = new Linter().verify(
       '<svg role="img" aria-label="Logo"/>',

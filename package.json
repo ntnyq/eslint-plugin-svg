@@ -15,7 +15,10 @@
     "email": "ntnyq13@gmail.com"
   },
   "homepage": "https://github.com/ntnyq/eslint-plugin-svg#readme",
-  "repository": "ntnyq/eslint-plugin-svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ntnyq/eslint-plugin-svg.git"
+  },
   "bugs": {
     "url": "https://github.com/ntnyq/eslint-plugin-svg/issues"
   },
@@ -69,7 +72,7 @@
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.1",
     "tinyglobby": "^0.2.17",
-    "tsdown": "^0.23.7",
+    "tsdown": "^0.23.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.2"
   },

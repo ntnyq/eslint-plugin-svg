@@ -65,7 +65,7 @@ _See also: [http://eslint.org/docs/user-guide/configuring](http://eslint.org/doc
 ```ts [eslint.config.mjs] twoslash
 // @noErrors
 import pluginSVG from 'eslint-plugin-svg'
-import parserSVG from 'svg-eslint-parser'
+import * as parserSVG from 'svg-eslint-parser'
 
 export default [
   // other configs
