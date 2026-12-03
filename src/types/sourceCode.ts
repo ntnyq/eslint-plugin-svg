@@ -1,172 +1,214 @@
 import type { AST } from './svg'
 
-export interface SourceCode {
-  /** root AST program */
-  ast: AST.Program
-  /** whether source starts with BOM */
-  hasBOM: boolean
-  /** source split by lines */
-  lines: string[]
-  /** full source text */
-  text: string
+/**
+ * ESLint source text, parser services, and token queries for an SVG document.
+ */
+export interface SourceCode extends Pick<
+  AST.SVGSourceCode,
+  | 'ast'
+  | 'getIndexFromLoc'
+  | 'getLines'
+  | 'getLocFromIndex'
+  | 'hasBOM'
+  | 'lines'
+  | 'parserServices'
+  | 'text'
+  | 'visitorKeys'
+> {
+  /**
+   * Find the first matching token within a node.
+   */
+  getFirstToken: TokenCursor<[node: AST.AnyNode]>
+
+  /**
+   * Read matching tokens starting at the beginning of a node.
+   */
+  getFirstTokens: TokensCursor<[node: AST.AnyNode]>
+
+  /**
+   * Find the last matching token within a node.
+   */
+  getLastToken: TokenCursor<[node: AST.AnyNode]>
+
+  /**
+   * Read matching tokens from the end of a node, returned in source order.
+   */
+  getLastTokens: TokensCursor<[node: AST.AnyNode]>
+
+  /**
+   * Find the next matching token after a syntax element.
+   */
+  getTokenAfter: TokenCursor<[node: SVGNodeOrToken]>
+
+  /**
+   * Find the previous matching token before a syntax element.
+   */
+  getTokenBefore: TokenCursor<[node: SVGNodeOrToken]>
+
+  /**
+   * Read matching tokens after a syntax element.
+   */
+  getTokensAfter: TokensCursor<[node: SVGNodeOrToken]>
+
+  /**
+   * Read matching tokens before a syntax element in source order.
+   */
+  getTokensBefore: TokensCursor<[node: SVGNodeOrToken]>
+
+  /**
+   * Read tokens between two syntax elements, with optional numeric padding or filters.
+   */
+  getTokensBetween: TokensCursor<[left: SVGNodeOrToken, right: SVGNodeOrToken]>
+
+  /**
+   * Check whether a comment lies between two syntax elements.
+   */
   commentsExistBetween(left: SVGNodeOrToken, right: SVGNodeOrToken): boolean
-  getAllComments(): AST.CommentNode[]
 
-  getCommentsAfter(nodeOrToken: SVGNodeOrToken): AST.CommentNode[]
+  /**
+   * Return all ESLint comments in the source.
+   */
+  getAllComments(): AST.ESLintComment[]
 
-  getCommentsBefore(nodeOrToken: SVGNodeOrToken): AST.CommentNode[]
+  /**
+   * Return comments immediately following a syntax element.
+   */
+  getCommentsAfter(nodeOrToken: SVGNodeOrToken): AST.ESLintComment[]
 
-  getCommentsInside(node: AST.AnyNode): AST.CommentNode[]
+  /**
+   * Return comments immediately preceding a syntax element.
+   */
+  getCommentsBefore(nodeOrToken: SVGNodeOrToken): AST.ESLintComment[]
 
-  getFirstToken(node: AST.AnyNode): AST.AnyToken
+  /**
+   * Return comments within a node's range.
+   */
+  getCommentsInside(node: AST.AnyNode): AST.ESLintComment[]
 
-  getIndexFromLoc(loc: AST.Position): number
-
-  getLastToken(node: AST.AnyNode): AST.AnyToken
-
-  getLastTokens(node: AST.AnyNode, options?: CursorWithCountOptions): SVGToken[]
-
-  getLines(): string[]
-
-  // Inherited methods from TokenStore
-  // ---------------------------------
-
-  getLocFromIndex(index: number): AST.Position
-
+  /**
+   * Find the innermost AST node containing the given source index.
+   */
   getNodeByRangeIndex(index: number): AST.AnyNode | null
-  getTokenAfter(node: SVGNodeOrToken): AST.AnyToken | null
 
-  getTokenBefore(node: SVGNodeOrToken): AST.AnyToken | null
+  /**
+   * Check for whitespace between two syntax elements in either order.
+   */
+  isSpaceBetween(first: SVGNodeOrToken, second: SVGNodeOrToken): boolean
 
-  isSpaceBetweenTokens(first: SVGToken, second: SVGToken): boolean
-  /** visitor keys map */
-  visitorKeys: {
-    /** node type name */
-    [nodeType: string]: string[]
-  }
+  /**
+   * Find the first matching token between two syntax elements.
+   */
+  getFirstTokenBetween: TokenCursor<
+    [left: SVGNodeOrToken, right: SVGNodeOrToken]
+  >
 
-  /** parser-specific services */
-  parserServices?: {
-    /** whether parser parsed SVG */
-    isSVG?: true
-    /** parser error details, if any */
-    parseError?: any
-  }
+  /**
+   * Read matching tokens starting just after the left syntax element.
+   */
+  getFirstTokensBetween: TokensCursor<
+    [left: SVGNodeOrToken, right: SVGNodeOrToken]
+  >
 
-  getComments(node: SVGNodeOrToken): {
-    leading: AST.CommentNode[]
-    trailing: AST.CommentNode[]
-  }
-  getFirstToken(
-    node: AST.AnyNode,
-    options?: CursorWithSkipOptions,
-  ): SVGToken | null
+  /**
+   * Find the last matching token between two syntax elements.
+   */
+  getLastTokenBetween: TokenCursor<
+    [left: SVGNodeOrToken, right: SVGNodeOrToken]
+  >
 
-  getFirstTokenBetween(
-    left: SVGNodeOrToken,
-    right: SVGNodeOrToken,
-    options?: CursorWithSkipOptions,
-  ): SVGToken | null
+  /**
+   * Read matching tokens backwards from the right syntax element and return them in source order.
+   */
+  getLastTokensBetween: TokensCursor<
+    [left: SVGNodeOrToken, right: SVGNodeOrToken]
+  >
 
-  getFirstTokens(
-    node: AST.AnyNode,
-    options?: CursorWithCountOptions,
-  ): SVGToken[]
-  getFirstTokensBetween(
-    left: SVGNodeOrToken,
-    right: SVGNodeOrToken,
-    options?: CursorWithCountOptions,
-  ): SVGToken[]
-
-  getLastToken(
-    node: AST.AnyNode,
-    options?: CursorWithSkipOptions,
-  ): SVGToken | null
-
-  getLastTokenBetween(
-    left: SVGNodeOrToken,
-    right: SVGNodeOrToken,
-    options?: CursorWithSkipOptions,
-  ): SVGToken | null
-
-  getLastTokensBetween(
-    left: SVGNodeOrToken,
-    right: SVGNodeOrToken,
-    options?: CursorWithCountOptions,
-  ): SVGToken[]
-
+  /**
+   * Read the full source or a syntax element's text with optional character padding.
+   */
   getText(
     node?: SVGNodeOrToken,
     beforeCount?: number,
     afterCount?: number,
   ): string
 
-  getTokenAfter(
-    node: SVGNodeOrToken,
-    options?: CursorWithSkipOptions,
-  ): SVGToken | null
-
-  getTokenBefore(
-    node: SVGNodeOrToken,
-    options?: CursorWithSkipOptions,
-  ): SVGToken | null
-
-  getTokenByRangeStart(
+  /**
+   * Find the token or included comment starting exactly at the given offset.
+   */
+  getTokenByRangeStart<IncludeComments extends boolean = false>(
     offset: number,
-    options?: { includeComments?: boolean },
-  ): SVGToken | null
+    options?: {
+      /**
+       * Include comments when looking for a token at the offset.
+       */
+      includeComments?: IncludeComments
+    },
+  ): CursorToken<IncludeComments> | null
+
+  /**
+   * Read tokens in a node, with optional token counts before and after it.
+   */
   getTokens(
     node: AST.AnyNode,
     beforeCount?: number,
     afterCount?: number,
-  ): SVGToken[]
+  ): AST.AnyToken[]
 
-  getTokens(
+  /**
+   * Read tokens in a node using cursor options for limits, filters, and comments.
+   */
+  getTokens<IncludeComments extends boolean = false>(
     node: AST.AnyNode,
-    options: CursorWithCountOptions | FilterPredicate,
-  ): SVGToken[]
-
-  getTokensAfter(
-    node: SVGNodeOrToken,
-    options?: CursorWithCountOptions,
-  ): SVGToken[]
-
-  getTokensBefore(
-    node: SVGNodeOrToken,
-    options?: CursorWithCountOptions,
-  ): SVGToken[]
-
-  getTokensBetween(
-    left: SVGNodeOrToken,
-    right: SVGNodeOrToken,
-    padding?: number | CursorWithCountOptions | FilterPredicate,
-  ): SVGToken[]
+    options: CursorOptions<IncludeComments, 'count'>,
+  ): CursorToken<IncludeComments>[]
 }
-type CursorWithCountOptions =
+
+/**
+ * SVG AST node, token, or comment recognized by ESLint source queries.
+ */
+export type SVGNodeOrToken = AST.AnyNode | AST.AnyToken | AST.ESLintComment
+
+/**
+ * Token yielded by a cursor, including ESLint comments when enabled.
+ */
+type CursorToken<IncludeComments extends boolean> =
+  | AST.AnyToken
+  | (IncludeComments extends true ? AST.ESLintComment : never)
+
+/**
+ * Cursor options supplied as a number, a token predicate, or an options object.
+ */
+type CursorOptions<
+  IncludeComments extends boolean,
+  Limit extends 'count' | 'skip',
+> =
   | number
-  | FilterPredicate
-  | {
-      /** maximum number of tokens */
-      count?: number
-      /** predicate used to filter tokens */
-      filter?: FilterPredicate
-      /** include comments in traversal */
-      includeComments?: boolean
-    }
+  | (Partial<Record<Limit, number>> & {
+      /**
+       * include comments in traversal
+       */
+      includeComments?: IncludeComments
+      /**
+       * predicate used to filter tokens and any included comments
+       */
+      filter?: (token: CursorToken<IncludeComments>) => boolean
+    })
+  | ((token: AST.AnyToken) => boolean)
 
-type CursorWithSkipOptions =
-  | number
-  | FilterPredicate
-  | {
-      /** predicate used to filter tokens */
-      filter?: FilterPredicate
-      /** include comments in traversal */
-      includeComments?: boolean
-      /** number of tokens to skip */
-      skip?: number
-    }
+/**
+ * Query for one matching token, with optional skipping and filtering.
+ */
+type TokenCursor<Nodes extends SVGNodeOrToken[]> = <
+  IncludeComments extends boolean = false,
+>(
+  ...args: [...Nodes, options?: CursorOptions<IncludeComments, 'skip'>]
+) => CursorToken<IncludeComments> | null
 
-type FilterPredicate = (tokenOrComment: SVGToken) => boolean
-
-type SVGNodeOrToken = AST.AnyNode | AST.AnyToken
-type SVGToken = AST.AnyToken | AST.CommentNode
+/**
+ * Query for matching tokens in source order, with optional limits and filtering.
+ */
+type TokensCursor<Nodes extends SVGNodeOrToken[]> = <
+  IncludeComments extends boolean = false,
+>(
+  ...args: [...Nodes, options?: CursorOptions<IncludeComments, 'count'>]
+) => CursorToken<IncludeComments>[]

@@ -40,6 +40,8 @@
     "dev": "tsdown --watch",
     "docs:build": "pnpm -C docs run build",
     "docs:dev": "pnpm -C docs run dev",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "lint": "eslint",
     "prepare": "husky",
     "prepublishOnly": "pnpm run build",
@@ -58,7 +60,6 @@
   },
   "devDependencies": {
     "@ntnyq/eslint-config": "^7.0.0-beta.32",
-    "@ntnyq/prettier-config": "^3.1.0",
     "@types/json-schema": "^7.0.15",
     "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@7.1.0-dev.20261124.1",
@@ -70,7 +71,7 @@
     "husky": "^9.1.7",
     "nano-staged": "^1.0.2",
     "npm-run-all2": "^9.1.0",
-    "prettier": "^3.10.1",
+    "oxfmt": "^0.81.0",
     "tinyglobby": "^0.2.17",
     "tsdown": "^0.23.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
@@ -81,6 +82,6 @@
   },
   "nano-staged": {
     "*.{js,ts,mjs,tsx,vue,md,svg,yml,yaml,toml,json}": "eslint --fix",
-    "*.{css,scss,html}": "prettier -uw"
+    "*": "oxfmt --no-error-on-unmatched-pattern"
   }
 }

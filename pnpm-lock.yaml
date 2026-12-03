@@ -200,9 +200,6 @@ importers:
       '@ntnyq/eslint-config':
         specifier: ^7.0.0-beta.32
         version: 7.0.0-beta.32(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0))(typescript@7.1.0-dev.20261124.1))(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0))(typescript@7.1.0-dev.20261124.1))(@typescript-eslint/parser@8.74.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0))(typescript@7.1.0-dev.20261124.1))(@typescript-eslint/typescript-estree@8.74.0(@typescript/typescript6@6.0.2)(typescript@7.1.0-dev.20261124.1))(@typescript-eslint/utils@8.74.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0))(typescript@7.1.0-dev.20261124.1))(@typescript/typescript6@6.0.2)(@vue/compiler-sfc@3.5.47)(eslint-plugin-eslint-plugin@7.6.2(eslint@10.16.0(jiti@2.7.0)))(eslint@10.16.0(jiti@2.7.0))(oxfmt@0.81.0)(prettier@3.10.1)(typescript@7.1.0-dev.20261124.1)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(vue@3.5.47(@typescript/typescript6@6.0.2))
-      '@ntnyq/prettier-config':
-        specifier: ^3.1.0
-        version: 3.1.0(prettier@3.10.1)
       '@types/json-schema':
         specifier: ^7.0.15
         version: 7.0.15
@@ -236,9 +233,9 @@ importers:
       npm-run-all2:
         specifier: ^9.1.0
         version: 9.1.0
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
+      oxfmt:
+        specifier: ^0.81.0
+        version: 0.81.0
       tinyglobby:
         specifier: ^0.2.17
         version: 0.2.17
@@ -559,11 +556,6 @@ packages:
         optional: true
       svelte-eslint-parser:
         optional: true
-
-  '@ntnyq/prettier-config@3.1.0':
-    resolution: {integrity: sha512-zSPNV4U1TVRFGjOlKUi0CXURpfmJyYm9sxlrnK7r3QzC9vjeBaHxqmqjMeQ4xRRAzZXt0ub3ACuLzptyis5DMg==}
-    peerDependencies:
-      prettier: ^3.9.0
 
   '@ntnyq/utils@0.26.0':
     resolution: {integrity: sha512-ejxU8uzfL7DJ+EJtGBr28L20r+z/TZ5gUgIfcXe9SMtWZ7AEYz0iWBaZGW+AMuJQ/aaAd8t1D/0Vz+HfjUS0qg==}
@@ -3982,10 +3974,6 @@ snapshots:
       - typescript
       - vitest
       - vue
-
-  '@ntnyq/prettier-config@3.1.0(prettier@3.10.1)':
-    dependencies:
-      prettier: 3.10.1
 
   '@ntnyq/utils@0.26.0': {}
 

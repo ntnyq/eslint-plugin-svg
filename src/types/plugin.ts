@@ -1,25 +1,46 @@
 import type { Linter } from 'eslint'
 import type { rules } from '../rules'
 
+/**
+ * Public SVG ESLint plugin with its rules, presets, and package metadata.
+ */
 export interface PluginSVG {
-  /** rule implementations exposed by the plugin */
+  /**
+   * rule implementations exposed by the plugin
+   */
   rules: typeof rules
-  /** named config presets exposed by the plugin */
+  /**
+   * named config presets exposed by the plugin
+   */
   configs: {
-    /** accessibility preset */
+    /**
+     * accessibility preset
+     */
     a11y: Linter.Config<Linter.RulesRecord>[]
-    /** recommended baseline preset */
+    /**
+     * recommended baseline preset
+     */
     recommended: Linter.Config<Linter.RulesRecord>[]
-    /** security-focused preset */
+    /**
+     * security-focused preset
+     */
     security: Linter.Config<Linter.RulesRecord>[]
-    /** strict preset with additional stylistic checks */
+    /**
+     * strict preset with additional stylistic checks
+     */
     strict: Linter.Config<Linter.RulesRecord>[]
   }
-  /** plugin package metadata */
+  /**
+   * plugin package metadata
+   */
   meta: {
-    /** package name */
+    /**
+     * package name
+     */
     name: string
-    /** package version */
+    /**
+     * package version
+     */
     version: string
   }
 }
