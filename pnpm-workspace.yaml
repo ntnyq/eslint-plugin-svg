@@ -3,9 +3,9 @@ packages:
 
 overrides:
   # Remove these once the upstream toolchain requires patched versions.
-  giget>tar: ^8.1.8
+  giget>tar: ^8.1.12
   micromark-extension-math>katex: ^0.19.1
-  minimatch@>=7.0.0 <11.0.1: ^11.0.13
+  minimatch@>=7.0.0 <11.0.1: ^11.0.21
 
 allowBuilds:
   unrs-resolver: true
